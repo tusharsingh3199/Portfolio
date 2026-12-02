@@ -4,14 +4,18 @@ A responsive, single-page portfolio for [eureka7.xyz](https://eureka7.xyz). The 
 
 ## Features
 
-- Fixed, transparent, full-width navigation with links to each page section.
+- Fixed responsive navigation with active-section feedback and a compact mobile menu.
+- Persistent light/dark theme toggle and an accessible back-to-top control.
 - One-page vertical layout: hero, about, toolkit, projects, experience, milestones, skills, and contact.
 - Responsive project panels with original SVG cover illustrations and links to source repositories.
 - Full-screen background image with translucent blue panels for readable content.
-- Scroll-triggered section reveals using the browser's `IntersectionObserver`.
+- Scroll-triggered section reveals with animated project signal paths.
+- Drifting hero clouds, subtle pointer and scroll parallax, cursor lighting, and a reading-progress indicator.
+- Magnetic primary action and lightly interactive project cards with artwork scans and pointer tilt.
 - Glassy, pointer-tilting technology badges.
 - Technology logos loaded from Simple Icons with a text-mark fallback if a logo is unavailable.
 - Reduced-motion support for visitors who prefer less animation.
+- Mobile navigation and primary controls use touch-friendly target sizes.
 - Résumé download and direct email and social links.
 - No UI framework, animation library, analytics, or required environment variables.
 
@@ -68,6 +72,8 @@ app/
 components/
   TechBadge.tsx     Interactive technology badges and logos
   Reveal.tsx        Scroll-triggered reveal wrapper
+  SiteNavigation.tsx Active-section navigation and mobile menu
+  ThemeToggle.tsx   Persistent light/dark theme control
 lib/
   data.ts           Portfolio copy, skills, project data, and external links
 public/

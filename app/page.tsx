@@ -1,15 +1,20 @@
 import Image from "next/image";
 import Reveal from "@/components/Reveal";
 import TechBadge from "@/components/TechBadge";
+import MagneticLink from "@/components/MagneticLink";
+import ProjectCard from "@/components/ProjectCard";
+import ProjectFlow from "@/components/ProjectFlow";
+import SiteNavigation from "@/components/SiteNavigation";
+import ThemeToggle from "@/components/ThemeToggle";
 import { links, email, stack, projects, jobs, wins, skills } from "@/lib/data";
 
 const nav = [
-  ["About", "about"],
-  ["Toolkit", "stack"],
-  ["Projects", "projects"],
-  ["Experience", "experience"],
-  ["Milestones", "achievements"],
-  ["Contact", "contact"],
+  { label: "About", target: "about" },
+  { label: "Toolkit", target: "stack" },
+  { label: "Projects", target: "projects" },
+  { label: "Experience", target: "experience" },
+  { label: "Milestones", target: "achievements" },
+  { label: "Contact", target: "contact" },
 ];
 
 export default function Page() {
@@ -21,18 +26,17 @@ export default function Page() {
           <a className="wordmark" href="#top" aria-label="Tushar Singh, back to top">
             <span>Tushar Singh<span className="wordmark-dot">.</span></span>
           </a>
-          <nav aria-label="Main navigation">
-            {nav.map(([label, target], index) => (
-              <a key={target} href={`#${target}`}>
-                <span className="nav-index">0{index + 1}</span>{label}
-              </a>
-            ))}
-          </nav>
-          <a className="topbar-contact" href={`mailto:${email}`}>Say hello <span aria-hidden="true">↗</span></a>
+          <SiteNavigation items={nav} />
+          <ThemeToggle />
         </header>
 
         <main id="main">
           <section className="hero" id="top" aria-labelledby="hero-title">
+            <div className="hero-clouds" aria-hidden="true">
+              <span className="hero-cloud-bank hero-cloud-bank-one" />
+              <span className="hero-cloud-bank hero-cloud-bank-two" />
+              <span className="hero-cloud-bank hero-cloud-bank-three" />
+            </div>
             <div className="hero-copy">
               <p className="eyebrow"><span className="eyebrow-line" />AI / ML · WEB · DEVOPS</p>
               <h1 id="hero-title">Tushar<br /><span>Singh</span></h1>
@@ -41,12 +45,16 @@ export default function Page() {
                 I build intelligent systems, thoughtful interfaces, and the infrastructure that brings them to life.
               </p>
               <div className="hero-actions">
-                <a className="button button-dark" href="#projects">Explore my work <span aria-hidden="true">↓</span></a>
+                <MagneticLink className="button button-dark magnetic-link" href="#projects">View my projects <span aria-hidden="true">↓</span></MagneticLink>
                 <a className="button button-light" href="/Tushar-Singh-Resume.pdf" download>Download résumé <span aria-hidden="true">↗</span></a>
               </div>
               <div className="hero-footnote mono">
                 <span>CURIOUS BY NATURE</span><span className="hero-footnote-rule" /><span>BUILT WITH INTENTION</span>
               </div>
+            </div>
+            <div className="hero-orbit" aria-hidden="true">
+              <span className="hero-orbit-dot" />
+              <span className="hero-orbit-core">✦</span>
             </div>
 
             <a className="scroll-cue mono" href="#about"><span className="scroll-cue-line" />SCROLL TO EXPLORE</a>
@@ -94,7 +102,7 @@ export default function Page() {
             <div className="project-list">
               {projects.map((project, index) => (
                 <Reveal key={project.id}>
-                  <article className={`project-card project-${project.id}`}>
+                  <ProjectCard className={`project-card project-${project.id}`}>
                     <div className="project-visual">
                       <Image
                         src={`/assets/${project.id}/cover.svg`}
@@ -102,6 +110,7 @@ export default function Page() {
                         fill
                         sizes="(max-width: 760px) 100vw, 48vw"
                       />
+                      <ProjectFlow projectId={project.id} />
                       <span className="project-number mono">PROJECT / 0{index + 1}</span>
                       <span className="project-year mono">{project.when}</span>
                     </div>
@@ -115,7 +124,7 @@ export default function Page() {
                       <div className="project-tags mono">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
                       <a className="text-link" href={project.repo} target="_blank" rel="noreferrer">Explore the repository <span aria-hidden="true">↗</span></a>
                     </div>
-                  </article>
+                  </ProjectCard>
                 </Reveal>
               ))}
             </div>

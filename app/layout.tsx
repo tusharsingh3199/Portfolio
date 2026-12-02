@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { Metadata } from "next";
 import { Chakra_Petch, JetBrains_Mono } from "next/font/google";
+import MotionEffects from "@/components/MotionEffects";
 import "./globals.css";
 
 const head = Chakra_Petch({ subsets: ["latin"], weight: ["400", "600"], variable: "--head" });
@@ -19,6 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <div className="site-background" aria-hidden="true">
           <Image src="/assets/eureka7.png" alt="" fill priority sizes="100vw" />
         </div>
+        <MotionEffects />
         {children}
       </body>
     </html>
