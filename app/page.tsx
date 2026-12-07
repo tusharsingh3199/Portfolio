@@ -6,7 +6,7 @@ import ProjectCard from "@/components/ProjectCard";
 import ProjectFlow from "@/components/ProjectFlow";
 import SiteNavigation from "@/components/SiteNavigation";
 import ThemeToggle from "@/components/ThemeToggle";
-import { links, email, stack, projects, jobs, wins, skills } from "@/lib/data";
+import { links, email, phone, location, stack, projects, jobs, wins, skills } from "@/lib/data";
 
 const nav = [
   { label: "About", target: "about" },
@@ -23,8 +23,8 @@ export default function Page() {
       <a className="skip-link" href="#main">Skip to content</a>
       <div className="site-shell">
         <header className="topbar">
-          <a className="wordmark" href="#top" aria-label="Tushar Singh, back to top">
-            <span>Tushar Singh<span className="wordmark-dot">.</span></span>
+          <a className="wordmark" href="#top" aria-label="Tushar Kumar Singh, back to top">
+            <span>Tushar Kumar Singh<span className="wordmark-dot">.</span></span>
           </a>
           <SiteNavigation items={nav} />
           <ThemeToggle />
@@ -38,15 +38,15 @@ export default function Page() {
               <span className="hero-cloud-bank hero-cloud-bank-three" />
             </div>
             <div className="hero-copy">
-              <p className="eyebrow"><span className="eyebrow-line" />AI / ML · WEB · DEVOPS</p>
-              <h1 id="hero-title">Tushar<br /><span>Singh</span></h1>
+              <p className="eyebrow"><span className="eyebrow-line" />AI / ML · BACKEND · DEVOPS</p>
+              <h1 id="hero-title" aria-label="Tushar Kumar Singh">Tushar<br /><span>Singh</span></h1>
               <p className="hero-tagline">Every build is a <em>small eureka.</em></p>
               <p className="hero-description">
                 I build intelligent systems, thoughtful interfaces, and the infrastructure that brings them to life.
               </p>
               <div className="hero-actions">
                 <MagneticLink className="button button-dark magnetic-link" href="#projects">View my projects <span aria-hidden="true">↓</span></MagneticLink>
-                <a className="button button-light" href="/Tushar-Singh-Resume.pdf" download>Download résumé <span aria-hidden="true">↗</span></a>
+                <a className="button button-light" href="/Tushar_Singh_Resume.pdf" download>Download résumé <span aria-hidden="true">↗</span></a>
               </div>
               <div className="hero-footnote mono">
                 <span>CURIOUS BY NATURE</span><span className="hero-footnote-rule" /><span>BUILT WITH INTENTION</span>
@@ -65,8 +65,8 @@ export default function Page() {
             <div className="about-grid">
               <h2 id="about-title">A foot in the clouds.<br /><span>Both hands in the build.</span></h2>
               <div className="about-copy">
-                <p>B.Tech student in AI and ML at GGSIPU EDC (2025 to 2029). I like working across the whole journey: exploring an idea, training a model, building the product around it, and making sure it can run reliably.</p>
-                <p>My recent work moves between 3D medical imaging, weather and disaster research, and game-playing agents. Different problems, same curiosity about what happens when the pieces come together.</p>
+                <p>B.Tech student in Artificial Intelligence and Machine Learning at GGSIPU EDC (2025 to 2029), with an 8.86/10 CGPA. My coursework includes data structures, algorithms, computer networks, operating systems and databases.</p>
+                <p>I build across AI, backend systems and infrastructure—from 3D medical imaging and weather decision support to atomic distributed rate limiting and game-playing agents.</p>
               </div>
             </div>
             <div className="about-rule"><span>MODEL THINKING</span><span className="rule-dash" /><span>PRODUCT BUILDING</span><span className="rule-dash" /><span>SYSTEMS THAT SHIP</span></div>
@@ -180,6 +180,7 @@ export default function Page() {
             <div className="contact-content">
               <p className="contact-pretitle mono">GOOD THINGS START WITH A CONVERSATION</p>
               <h2 id="contact-title">Have a good<br /><em>one in mind?</em></h2>
+              <p className="contact-details mono"><span>{location}</span><a href={`tel:${phone}`}>{phone.replace("+91", "+91 ")}</a></p>
               <a className="contact-email" href={`mailto:${email}`}>{email}<span aria-hidden="true">↗</span></a>
               <div className="social-links">
                 {links.map(([name, url, icon]) => (
@@ -196,7 +197,7 @@ export default function Page() {
         <footer className="site-footer mono">
           <a className="footer-mark" href="#top">TS<span>.</span></a>
           <span>KEEP LOOKING UP.</span>
-          <span>© {new Date().getFullYear()} TUSHAR SINGH · EUREKA7.XYZ</span>
+          <span>© {new Date().getFullYear()} TUSHAR KUMAR SINGH · EUREKA7.XYZ</span>
         </footer>
       </div>
     </>

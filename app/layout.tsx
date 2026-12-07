@@ -8,8 +8,8 @@ const head = Chakra_Petch({ subsets: ["latin"], weight: ["400", "600"], variable
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--mono" });
 
 export const metadata: Metadata = {
-  title: "Tushar Singh | AI/ML, web & systems",
-  description: "Tushar Singh builds AI/ML systems, web products, and the infrastructure around them. Explore projects in medical imaging, weather research, and agentic game AI.",
+  title: "Tushar Kumar Singh | AI/ML, backend & systems",
+  description: "Tushar Kumar Singh is an AI and ML student building medical imaging systems, distributed infrastructure, weather research platforms, and agentic game projects.",
   metadataBase: new URL("https://eureka7.xyz"),
 };
 

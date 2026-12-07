@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" fill="none">
+  <defs>
+    <linearGradient id="rate-bg" x1="70" y1="30" x2="830" y2="690" gradientUnits="userSpaceOnUse"><stop stop-color="#D9EBFF"/><stop offset="1" stop-color="#83B2DF"/></linearGradient>
+    <linearGradient id="rate-panel" x1="150" y1="135" x2="750" y2="555" gradientUnits="userSpaceOnUse"><stop stop-color="#FBFDFF"/><stop offset="1" stop-color="#E8F2FC"/></linearGradient>
+    <linearGradient id="rate-line" x1="210" y1="280" x2="560" y2="280" gradientUnits="userSpaceOnUse"><stop stop-color="#4B8FD3"/><stop offset=".55" stop-color="#68B6B5"/><stop offset="1" stop-color="#3782C5"/></linearGradient>
+    <filter id="rate-shadow" x="90" y="58" width="730" height="535" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="17"/></filter>
+  </defs>
+  <path fill="url(#rate-bg)" d="M0 0h900v700H0z"/>
+  <circle cx="731" cy="135" r="115" fill="#E5F2FF" fill-opacity=".72"/>
+  <circle cx="731" cy="135" r="148" stroke="#fff" stroke-opacity=".48"/>
+  <path d="M-20 518c149-63 250-4 397-62 180-71 326-157 554-91v355H-20V518Z" fill="#4B83B8" fill-opacity=".23"/>
+  <path d="M-20 585c179-76 285-28 432-75 166-54 291-103 528-72" stroke="#F0F7FF" stroke-opacity=".45" stroke-width="2"/>
+  <rect x="112" y="88" width="694" height="477" rx="14" fill="#173D50" fill-opacity=".16" filter="url(#rate-shadow)"/>
+  <rect x="102" y="76" width="694" height="477" rx="14" fill="url(#rate-panel)" stroke="#fff" stroke-opacity=".92"/>
+  <path d="M102 108a32 32 0 0 1 32-32h630a32 32 0 0 1 32 32v42H102v-42Z" fill="#E8F1FC"/>
+  <circle cx="130" cy="112" r="5" fill="#4B8FD3"/><circle cx="148" cy="112" r="5" fill="#80B4E8"/><circle cx="166" cy="112" r="5" fill="#B9D7F3"/>
+  <text x="195" y="117" fill="#315C67" font-family="monospace" font-size="12" letter-spacing="2">DISTRIBUTED RATE LIMITER / LIVE REQUEST</text>
+
+  <rect x="126" y="174" width="455" height="281" rx="8" fill="#F5F9FE" stroke="#D6E4F1"/>
+  <text x="148" y="202" fill="#66888C" font-family="monospace" font-size="9" letter-spacing="1.4">ONE ATOMIC CHECK · SHARED REDIS STATE</text>
+  <path d="M219 281h76m112 0h78" stroke="url(#rate-line)" stroke-width="3" stroke-linecap="round"/>
+  <path d="m285 275 8 6-8 6m194-12 8 6-8 6" stroke="#4B8FD3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="148" y="229" width="72" height="103" rx="8" fill="#E6F0FC" stroke="#C9DDED"/>
+  <circle cx="184" cy="255" r="12" fill="#B9D7F3"/>
+  <path d="M166 292c3-12 11-18 18-18s15 6 18 18" stroke="#4B8FD3" stroke-width="3" stroke-linecap="round"/>
+  <text x="184" y="317" fill="#315C67" font-family="monospace" font-size="8" text-anchor="middle" letter-spacing=".8">REQUEST</text>
+
+  <rect x="296" y="224" width="112" height="114" rx="8" fill="#E3F2EF" stroke="#BBDCD6"/>
+  <path d="M324 249h56m-56 13h42m-42 13h51" stroke="#4B8F8A" stroke-width="3" stroke-linecap="round"/>
+  <text x="352" y="302" fill="#183F50" font-family="monospace" font-size="12" text-anchor="middle" font-weight="600">LUA</text>
+  <text x="352" y="321" fill="#66888C" font-family="monospace" font-size="8" text-anchor="middle">PLAN → COMMIT</text>
+
+  <rect x="485" y="229" width="72" height="103" rx="8" fill="#E5EFFB" stroke="#C9DDED"/>
+  <ellipse cx="521" cy="252" rx="19" ry="7" fill="#AFCBE8" stroke="#4B8FD3" stroke-width="2"/>
+  <path d="M502 252v37c0 4 9 8 19 8s19-4 19-8v-37m-38 18c0 4 9 8 19 8s19-4 19-8m-38 18c0 4 9 8 19 8s19-4 19-8" stroke="#4B8FD3" stroke-width="2"/>
+  <text x="521" y="317" fill="#315C67" font-family="monospace" font-size="8" text-anchor="middle" letter-spacing=".8">REDIS</text>
+
+  <rect x="149" y="367" width="198" height="56" rx="7" fill="#E4F2EB"/>
+  <circle cx="169" cy="395" r="7" fill="#4A9A7A"/>
+  <path d="m165 395 3 3 6-7" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="185" y="391" fill="#315C67" font-family="monospace" font-size="9" letter-spacing=".6">ALLOW · QUOTA COMMITTED</text>
+  <text x="185" y="408" fill="#66888C" font-family="monospace" font-size="8">ALL LIMITS PASSED</text>
+  <rect x="361" y="367" width="196" height="56" rx="7" fill="#F9EBE8"/>
+  <circle cx="381" cy="395" r="7" fill="#C77A69"/>
+  <path d="m378 392 6 6m0-6-6 6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="397" y="391" fill="#76534D" font-family="monospace" font-size="9" letter-spacing=".6">DENY · NO QUOTA SPENT</text>
+  <text x="397" y="408" fill="#987B74" font-family="monospace" font-size="8">429 + RETRY-AFTER</text>
+
+  <rect x="600" y="174" width="174" height="281" rx="8" fill="#EAF2FC"/>
+  <text x="619" y="202" fill="#66888C" font-family="monospace" font-size="9" letter-spacing="1.1">ALGORITHMS</text>
+  <rect x="618" y="220" width="138" height="40" rx="5" fill="#F8FBFF"/>
+  <circle cx="634" cy="240" r="4" fill="#4B8FD3"/>
+  <text x="646" y="244" fill="#315C67" font-family="monospace" font-size="8.5">FIXED WINDOW</text>
+  <rect x="618" y="269" width="138" height="40" rx="5" fill="#F8FBFF"/>
+  <circle cx="634" cy="289" r="4" fill="#63A9B2"/>
+  <text x="646" y="293" fill="#315C67" font-family="monospace" font-size="8">SLIDING COUNTER</text>
+  <rect x="618" y="318" width="138" height="40" rx="5" fill="#F8FBFF"/>
+  <circle cx="634" cy="338" r="4" fill="#78A8D9"/>
+  <text x="646" y="342" fill="#315C67" font-family="monospace" font-size="8.5">GCRA</text>
+  <path d="M619 378h136" stroke="#CADBEA"/>
+  <text x="619" y="399" fill="#66888C" font-family="monospace" font-size="8">CONCURRENCY CHECK</text>
+  <text x="619" y="432" fill="#183F50" font-family="monospace" font-size="23">50 / 200</text>
+  <text x="619" y="446" fill="#66888C" font-family="monospace" font-size="7.5">ALLOWED AT LIMIT 50</text>
+
+  <rect x="126" y="475" width="648" height="51" rx="7" fill="#D9E9F7"/>
+  <text x="148" y="496" fill="#66888C" font-family="monospace" font-size="8" letter-spacing="1">AWS LOAD TEST / 4 REPLICAS</text>
+  <text x="148" y="515" fill="#183F50" font-family="monospace" font-size="13">1,000 req/s</text>
+  <path d="M302 487v27" stroke="#A9C6DE"/>
+  <text x="326" y="496" fill="#66888C" font-family="monospace" font-size="8" letter-spacing="1">P50</text>
+  <text x="326" y="515" fill="#183F50" font-family="monospace" font-size="13">1.2 ms</text>
+  <path d="M424 487v27" stroke="#A9C6DE"/>
+  <text x="448" y="496" fill="#66888C" font-family="monospace" font-size="8" letter-spacing="1">P99</text>
+  <text x="448" y="515" fill="#183F50" font-family="monospace" font-size="13">21 ms</text>
+  <path d="M544 487v27" stroke="#A9C6DE"/>
+  <text x="568" y="496" fill="#66888C" font-family="monospace" font-size="8" letter-spacing="1">ERRORS</text>
+  <text x="568" y="515" fill="#347477" font-family="monospace" font-size="13">0%</text>
+
+  <text x="104" y="615" fill="#275C68" font-family="monospace" font-size="11" letter-spacing="2">REDIS / LUA / ATOMIC DECISIONS / DISTRIBUTED SYSTEMS</text>
+</svg>

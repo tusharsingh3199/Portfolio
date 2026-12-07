@@ -77,10 +77,11 @@ components/
 lib/
   data.ts           Portfolio copy, skills, project data, and external links
 public/
-  Tushar-Singh-Resume.pdf
+  Tushar_Singh_Resume.pdf
   assets/
     eureka7.png
     brain-tumor/cover.svg
+    rate-limiter/cover.svg
     neural-flow/cover.svg
     agentic-game/cover.svg
 ```
@@ -98,7 +99,7 @@ The page structure and section copy are in [`app/page.tsx`](./app/page.tsx). Upd
 
 ### Résumé
 
-Replace `public/Tushar-Singh-Resume.pdf` to update the file served by the résumé download link. Files in `public/` are publicly accessible, so make sure the PDF contains only information you intend to publish.
+Replace `public/Tushar_Singh_Resume.pdf` to update the file served by the résumé download link. Files in `public/` are publicly accessible, so make sure the PDF contains only information you intend to publish.
 
 ### Project artwork
 
@@ -106,6 +107,7 @@ The project panels currently use original SVG illustrations:
 
 ```text
 public/assets/brain-tumor/cover.svg
+public/assets/rate-limiter/cover.svg
 public/assets/neural-flow/cover.svg
 public/assets/agentic-game/cover.svg
 ```
@@ -115,6 +117,7 @@ To use project screenshots, add optimized images under the matching `public/asse
 ## Projects featured
 
 - **3D Brain Tumor Segmentation** — 3D U-Net and Swin-UNETR segmentation of BraTS 2019 MRI, with a FastAPI service and Streamlit interface. [Source repository](https://github.com/tusharsingh3199/3D-Brain-Tumor-Segmentation)
+- **Distributed Rate Limiter** — Atomic multi-limit rate limiting for Python services with Redis and Lua, three algorithms, FastAPI/ASGI integrations, and Prometheus/Grafana observability. [Source repository](https://github.com/tusharsingh3199/Distributed-Rate-Limiter)
 - **Neural Flow Dynamics** — A weather forecasting and disaster decision-support research platform with provenance-tracked data pipelines. [Source repository](https://github.com/tusharsingh3199/Neural-Flow-Dynamics)
 - **Agentic-GameAI** — A modular framework for LLM agents playing games, with shared tooling for execution, logs, and visualization. [Source repository](https://github.com/tusharsingh3199/Agentic-Game-AI)
 
